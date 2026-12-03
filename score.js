@@ -94,7 +94,9 @@ async function refreshScoreRanking(force = false) {
       const position = document.createElement('span'); position.className = 'ranking-position'; position.textContent = rank;
       const info = document.createElement('div'); info.className = 'ranking-info';
       const name = document.createElement('strong'); name.textContent = person.name; info.append(name);
-      const total = document.createElement('strong'); total.className = 'ranking-value'; total.textContent = `${scoreNumber(person.total)} คะแนน`;
+      const total = document.createElement('strong'); total.className = 'ranking-value score-ranking-value';
+      const icon = document.createElement('img'); icon.src = 'assets/icons/score-star.png'; icon.alt = ''; icon.className = 'score-ranking-icon';
+      const text = document.createElement('span'); text.textContent = `${scoreNumber(person.total)} คะแนน`; total.append(icon, text);
       row.append(position,info,total); scoreRankingList.append(row);
     });
   } catch (error) { if (id === scoreRankingRequest) scoreRankingStatus.textContent = 'โหลดอันดับไม่ได้ กรุณาตรวจสอบการเชื่อมต่อ'; }

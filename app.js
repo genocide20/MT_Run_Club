@@ -1,4 +1,19 @@
 const search = document.querySelector('#search');
+const externalBrowserLink = document.querySelector('#open-external-browser');
+if (/Android/i.test(navigator.userAgent) && /\bLine\//i.test(navigator.userAgent)) {
+  const fallback = encodeURIComponent('https://genocide20.github.io/MT_Run_Club/');
+  externalBrowserLink.href = `intent://genocide20.github.io/MT_Run_Club/#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=${fallback};end`;
+  externalBrowserLink.removeAttribute('target');
+}
+document.querySelector('#copy-browser-link').addEventListener('click', async () => {
+  const status = document.querySelector('#copy-browser-status');
+  try {
+    await navigator.clipboard.writeText('https://genocide20.github.io/MT_Run_Club/');
+    status.textContent = 'คัดลอกลิงก์แล้ว นำไปวางในเบราว์เซอร์ได้เลย';
+  } catch (_) {
+    status.textContent = 'คัดลอกไม่ได้ กรุณาใช้เมนูของ LINE เพื่อคัดลอกลิงก์';
+  }
+});
 const status = document.querySelector('#status');
 const results = document.querySelector('#results');
 const selected = document.querySelector('#selected');
@@ -406,7 +421,7 @@ function setMode(mode) {
     heroTitle.removeAttribute('aria-label');
     if (score) {
       heroTitle.setAttribute('aria-label','คะแนนสะสม');
-      heroTitle.innerHTML = '<svg class="hero-star" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="22" fill="#fff"/><path fill="#ffbf39" d="m24 9 4.4 9 9.9 1.4-7.2 7 1.7 9.8L24 31.5l-8.8 4.7 1.7-9.8-7.2-7 9.9-1.4z"/></svg> <span class="hero-score-value">คะแนนสะสม</span>';
+      heroTitle.innerHTML = '<img class="hero-star" src="assets/icons/score-star.png" alt="" aria-hidden="true"> <span class="hero-score-value">คะแนนสะสม</span>';
     }
     else heroTitle.innerHTML = defaultHeroTitle;
   }
