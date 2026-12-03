@@ -71,14 +71,23 @@ scoreSearch.addEventListener('input', async () => {
 });
 function showScorePerson(name, data) {
   document.querySelector('#score-name').textContent = name;
-  document.querySelector('#score-total').textContent = `${scoreNumber(data.totals.get(name) || 0)} คะแนน`;
+  const total = document.querySelector('#score-total');
+  const totalIcon = document.createElement('img'); totalIcon.src = 'assets/icons/score-star.png'; totalIcon.alt = ''; totalIcon.className = 'score-total-icon';
+  const totalText = document.createElement('span'); totalText.textContent = `${scoreNumber(data.totals.get(name) || 0)} คะแนน`;
+  total.replaceChildren(totalIcon, totalText);
+  let rankBadge = document.querySelector('#score-person-rank');
+  if (!rankBadge) { rankBadge = document.createElement('span'); rankBadge.id = 'score-person-rank'; rankBadge.className = 'progress-rank'; document.querySelector('#score-name').after(rankBadge); }
+  const rankedPerson = data.ranking.find(person => person.name === name);
+  rankBadge.textContent = rankedPerson ? `อันดับ ${data.ranking.findIndex(person => person.total === rankedPerson.total) + 1}` : 'ยังไม่มีอันดับ';
   scoreSelected.hidden = false; scoreActivity.hidden = false; scoreActivityList.replaceChildren();
   const entries = data.activities.get(name) || [];
   scoreActivityStatus.textContent = entries.length ? '' : 'ยังไม่มีรายการคะแนน';
   entries.slice().reverse().forEach(entry => {
     const row = document.createElement('div'); row.className = 'history-row';
     const title = document.createElement('strong'); title.className = 'score-activity-name'; title.textContent = entry.activity || 'ไม่ระบุกิจกรรม';
-    const points = document.createElement('strong'); points.className = 'ranking-value'; points.textContent = entry.points === null ? 'ไม่ระบุคะแนน' : `${scoreNumber(entry.points)} คะแนน`;
+    const points = document.createElement('strong'); points.className = 'ranking-value score-ranking-value';
+    if (entry.points === null) points.textContent = 'ไม่ระบุคะแนน';
+    else {const icon = document.createElement('img'); icon.src = 'assets/icons/score-star.png'; icon.alt = ''; icon.className = 'score-ranking-icon'; const text = document.createElement('span'); text.textContent = `${scoreNumber(entry.points)} คะแนน`; points.append(icon, text);}
     row.append(title, points); scoreActivityList.append(row);
   });
 }
